@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
+        url: '/covers/B_front.png',
+        width: 1240,
+        height: 1754,
         alt: `${siteConfig.name} - ${siteConfig.keyLines.tagline}`,
       },
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.name} — ${siteConfig.subtitle}`,
     description: siteConfig.description,
-    images: ['/og-image.png'],
+    images: ['/covers/B_front.png'],
   },
   robots: {
     index: true,

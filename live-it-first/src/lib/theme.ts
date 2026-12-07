@@ -44,7 +44,7 @@ export const themes: Record<ThemeId, ThemeConfig> = {
       heading: 'Fraunces',     // Soft, semibold
       body: 'DM Sans',
     },
-    coverImage: '/covers/B_front.png', // TODO: Add cover image
+    coverImage: '/covers/B_front.png',
   },
   A: {
     id: 'A',
@@ -62,7 +62,7 @@ export const themes: Record<ThemeId, ThemeConfig> = {
       heading: 'Instrument Serif',
       body: 'Inter Tight',
     },
-    coverImage: '/covers/A_front.png', // TODO: Add cover image
+    coverImage: '/covers/A_front.png',
   },
   C: {
     id: 'C',
@@ -80,7 +80,7 @@ export const themes: Record<ThemeId, ThemeConfig> = {
       heading: 'Bricolage Grotesque',
       body: 'Inter Tight',
     },
-    coverImage: '/covers/C_front.png', // TODO: Add cover image
+    coverImage: '/covers/C_front.png',
   },
 };
 

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { copy } from '@/lib/copy';
 
 export function SeeInside() {
@@ -18,19 +17,6 @@ export function SeeInside() {
         </div>
 
         <div className="max-w-4xl mx-auto">
-          {/* Interior image */}
-          <div className="relative aspect-[16/10] mb-8">
-            <Image
-              src="/mockups/05-lifestyle-desk.png"
-              alt="A Day 1 spread from the journal, showing guided prompts"
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 896px"
-            />
-          </div>
-          <p className="text-sm text-[var(--color-text-muted)] text-center mb-12">
-            {copy.seeInside.caption}
-          </p>
 
           {/* Sample prompt */}
           <div className="max-w-2xl mx-auto bg-white p-8 md:p-12 border border-[var(--color-rule)]">

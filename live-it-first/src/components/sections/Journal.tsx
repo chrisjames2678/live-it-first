@@ -1,17 +1,18 @@
 import Image from 'next/image';
 import { copy } from '@/lib/copy';
 import { siteConfig } from '@/lib/config';
+import { theme } from '@/lib/theme';
 
 export function Journal() {
   return (
     <section id="the-journal" className="section-padding">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
-          {/* Image */}
-          <div className="relative aspect-[4/3] lg:aspect-square">
+          {/* Cover image */}
+          <div className="relative aspect-[3/4] max-w-md mx-auto lg:max-w-none">
             <Image
-              src="/mockups/05-lifestyle-desk.png"
-              alt="Live It First journal open on a desk, showing a Day 1 spread"
+              src={theme.coverImage}
+              alt={`${siteConfig.name} journal cover - ${theme.name}`}
               fill
               className="object-contain"
               sizes="(max-width: 1024px) 100vw, 50vw"
