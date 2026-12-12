@@ -1,30 +1,70 @@
-import { copy } from '@/lib/copy';
+'use client';
+
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { howSteps } from '@/lib/journal';
 
 export function HowItWorks() {
-  return (
-    <section id="how-it-works" className="section-padding border-t border-[var(--color-border)]">
-      <div className="container">
-        <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <p className="eyebrow mb-3">{copy.howItWorks.eyebrow}</p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold">
-            {copy.howItWorks.title}
-          </h2>
-        </div>
+  const [stepIndex, setStepIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const step = howSteps[stepIndex] ?? howSteps[0];
 
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12 max-w-5xl mx-auto">
-          {copy.howItWorks.steps.map((step) => (
-            <div key={step.number} className="text-center md:text-left">
-              <span className="inline-block text-4xl md:text-5xl font-semibold text-[var(--color-text-muted)] opacity-30 mb-4">
-                {step.number}
-              </span>
-              <h3 className="text-xl md:text-2xl font-semibold mb-3">
-                {step.title}
-              </h3>
-              <p className="text-[var(--color-text-muted)]">
-                {step.body}
-              </p>
-            </div>
-          ))}
+  useEffect(() => {
+    if (isPaused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const timer = window.setInterval(() => {
+      setStepIndex((current) => (current + 1) % howSteps.length);
+    }, 4500);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  return (
+    <section className="how" id="how">
+      <div className="wrap">
+        <div>
+          <p className="cap how-kicker">How it works · 15–20 minutes a day</p>
+          <h2 className="an">VISUALISE IT. WRITE IT. REPLAY IT.</h2>
+          <div className="steps" role="tablist" aria-label="How it works">
+            {howSteps.map((item, index) => (
+              <button
+                key={item.number}
+                className="step"
+                type="button"
+                role="tab"
+                id={`how-step-${index}`}
+                aria-selected={index === stepIndex}
+                aria-controls="how-panel"
+                onClick={() => {
+                  setIsPaused(true);
+                  setStepIndex(index);
+                }}
+              >
+                <span className="step-number">{item.number}</span>
+                <span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div
+          className="how-pic"
+          id="how-panel"
+          role="tabpanel"
+          aria-labelledby={`how-step-${stepIndex}`}
+        >
+          <Image
+            src={step.image}
+            alt={step.alt}
+            width={step.imageWidth}
+            height={step.imageHeight}
+            sizes="(max-width: 860px) 100vw, 560px"
+            style={{ objectPosition: step.objectPosition }}
+          />
+          <span className="cap how-badge">{step.caption}</span>
         </div>
       </div>
     </section>

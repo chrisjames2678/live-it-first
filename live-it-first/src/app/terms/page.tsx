@@ -1,72 +1,58 @@
 import type { Metadata } from 'next';
+import { LegalArticle } from '@/components/legal-article';
 import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `Terms of Use — ${siteConfig.name}`,
-  description: `Terms of use for ${siteConfig.name}`,
+  title: 'Terms',
+  description: 'Terms for using the Live It First website and buying the journal.',
+  alternates: { canonical: '/terms' },
 };
 
 export default function TermsPage() {
   return (
-    <div className="pt-24 pb-16 md:pt-32 md:pb-24">
-      <div className="container">
-        <div className="max-w-2xl mx-auto prose">
-          <h1 className="text-3xl md:text-4xl font-semibold mb-8">Terms of Use</h1>
-          
-          <p className="text-sm text-[var(--color-text-muted)] mb-8">
-            Last updated: December 2026
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">About this website</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            This website is operated by {siteConfig.publisher} to provide information about 
-            {siteConfig.name}: {siteConfig.subtitle}.
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">Use of this website</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            By using this website, you agree to these terms. The content is provided for general 
-            information purposes only.
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">Intellectual property</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            All content on this website, including text, images, and design, is owned by 
-            {siteConfig.publisher} and protected by copyright law. You may not reproduce or 
-            distribute any content without permission.
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">Product disclaimer</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            {siteConfig.name} is a guided journaling product. It is not a substitute for 
-            professional advice, therapy, or medical treatment. Individual results may vary.
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">Purchases</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            Purchases are made through third-party platforms (Etsy, Amazon). Those purchases are 
-            subject to the terms and conditions of those platforms.
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">Limitation of liability</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            To the fullest extent permitted by law, {siteConfig.publisher} shall not be liable 
-            for any indirect, incidental, or consequential damages arising from the use of this 
-            website or our products.
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">Governing law</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            These terms are governed by the laws of England and Wales.
-          </p>
-
-          <h2 className="text-xl font-semibold mt-8 mb-4">Changes to these terms</h2>
-          <p className="text-[var(--color-text-muted)] mb-4">
-            We may update these terms from time to time. Continued use of the website after 
-            changes constitutes acceptance of the new terms.
-          </p>
-        </div>
-      </div>
-    </div>
+    <LegalArticle kicker="Tawny Press" title="TERMS.">
+      <p>Last updated: December 2026</p>
+      <h2>This website</h2>
+      <p>
+        {siteConfig.url.replace('https://', '')} is operated by {siteConfig.publisher} to describe{' '}
+        {siteConfig.name}. The words and pictures are owned by {siteConfig.publisher}. Please
+        don&apos;t copy them for your own product.
+      </p>
+      <h2>The journal</h2>
+      <p>
+        {siteConfig.name} is a printed guided journal. It is a writing tool. It is not therapy,
+        medical treatment, or a promise that a goal will come true.
+      </p>
+      <p>
+        Copies are printed to order in the UK. The pages are the same in every colour. Paperback
+        and hardback differ in the binding, not the inside.
+      </p>
+      <h2 id="delivery">Delivery and returns</h2>
+      <p>
+        The product page says UK delivery is included. That line, and the prices beside it, still
+        need a final check against the Etsy listing before we treat them as confirmed. Delivery
+        times are not confirmed yet. You should receive tracking when a copy ships.
+      </p>
+      <p>
+        If a copy arrives damaged, email us and we will replace it or refund it. Because each
+        journal is printed to order, a change of mind may not be refundable once printing has
+        started. Your statutory rights under UK consumer law are unaffected.
+      </p>
+      <p>
+        Checkout happens on Etsy. Etsy&apos;s terms apply to the payment, as well as these terms.
+      </p>
+      <h2>Liability</h2>
+      <p>
+        To the extent the law allows, {siteConfig.publisher} is not liable for indirect or
+        consequential loss from using the website or the journal. Nothing here limits liability
+        that UK law does not allow us to limit.
+      </p>
+      <h2>Law</h2>
+      <p>These terms are governed by the laws of England and Wales.</p>
+      <h2 id="contact">Contact</h2>
+      <p>
+        Questions: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      </p>
+    </LegalArticle>
   );
 }

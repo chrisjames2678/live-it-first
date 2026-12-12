@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Anton, DM_Sans, Fraunces } from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/lib/config';
@@ -15,24 +15,32 @@ const anton = Anton({
 const dmSans = DM_Sans({
   variable: '--font-dm-sans',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['500', '700'],
   display: 'swap',
 });
 
 const fraunces = Fraunces({
   variable: '--font-fraunces',
   subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
+  weight: '500',
+  style: 'italic',
   display: 'swap',
 });
 
+const title = 'Live It First — a 30-day guided journal';
+
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.subtitle}`,
-  description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  title: {
+    default: title,
+    template: '%s — Live It First',
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.publisher }],
+  creator: siteConfig.publisher,
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.subtitle}`,
+    title,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -40,115 +48,46 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/covers/coral.png',
-        width: 1240,
-        height: 1754,
-        alt: `${siteConfig.name} - ${siteConfig.keyLines.strapline}`,
+        url: '/og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Six Live It First journals in Coral, Navy, Pink, Yellow, Violet and Emerald',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — ${siteConfig.subtitle}`,
+    title,
     description: siteConfig.description,
-    images: ['/covers/coral.png'],
+    images: ['/og.jpg'],
   },
   robots: {
     index: true,
     follow: true,
     'max-image-preview': 'large',
   },
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
-  },
-  other: {
-    'theme-color': '#F8F6F1',
-  },
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export const viewport: Viewport = {
+  themeColor: '#F6F0E7',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en-GB"
-      className={`${anton.variable} ${dmSans.variable} ${fraunces.variable} h-full`}
+      className={`${anton.variable} ${dmSans.variable} ${fraunces.variable}`}
     >
-      <head>
-        <BookJsonLd />
-      </head>
-      <body className="min-h-full flex flex-col antialiased">
+      <body>
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
         <Navigation />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>
-  );
-}
-
-function BookJsonLd() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Book',
-        name: `${siteConfig.name}: ${siteConfig.subtitle}`,
-        inLanguage: 'en-GB',
-        bookFormat: 'https://schema.org/Paperback',
-        numberOfPages: 152,
-        description:
-          'A 30-day guided journal to create vivid visualisations of your goal. 152 pages of guided prompts based on psychology research.',
-        publisher: { '@type': 'Organization', name: siteConfig.publisher },
-        workExample: [
-          {
-            '@type': 'Book',
-            bookFormat: 'https://schema.org/Paperback',
-          },
-          {
-            '@type': 'Book',
-            bookFormat: 'https://schema.org/Hardcover',
-          },
-        ],
-      },
-      {
-        '@type': 'Product',
-        name: `${siteConfig.name}: ${siteConfig.subtitle}`,
-        description:
-          'A practical 30-day guided visualisation journal. Available in six colours, paperback or hardback. Printed in the UK.',
-        image: [`${siteConfig.url}/covers/coral.png`],
-        brand: { '@type': 'Brand', name: siteConfig.name },
-        offers: [
-          {
-            '@type': 'Offer',
-            name: 'Paperback',
-            priceCurrency: 'GBP',
-            price: '15.00',
-            availability: 'https://schema.org/InStock',
-            itemCondition: 'https://schema.org/NewCondition',
-            url: siteConfig.defaultBuyUrl,
-          },
-          {
-            '@type': 'Offer',
-            name: 'Hardback',
-            priceCurrency: 'GBP',
-            price: '22.99',
-            availability: 'https://schema.org/InStock',
-            itemCondition: 'https://schema.org/NewCondition',
-            url: siteConfig.defaultBuyUrl,
-          },
-        ],
-      },
-    ],
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
   );
 }

@@ -1,86 +1,70 @@
 /**
- * Theme configuration for Live It First
- * 
- * New neutral design with 6 cover colour options.
- * The site itself is neutral (warm off-white) so the covers supply the colour.
+ * Cover colours and the ink used on each colour field.
+ * Stage background, giant type and tile text come from Chris's mockup.
  */
 
-export type CoverColour = 'coral' | 'navy' | 'pink' | 'yellow' | 'violet' | 'emerald';
-
-export interface CoverOption {
-  id: CoverColour;
-  name: string;
-  hex: string;
-  textColor: string; // For contrast on the cover
-  coverImage: string;
-}
-
-export const coverColours: CoverOption[] = [
+export const coverColours = [
   {
     id: 'coral',
     name: 'Coral',
-    hex: '#F48067',
-    textColor: '#141413',
-    coverImage: '/covers/coral.png',
+    background: '#F48067',
+    giant: '#051230',
+    ink: '#051230',
+    image: '/covers/coral.webp',
   },
   {
     id: 'navy',
     name: 'Navy',
-    hex: '#12354E',
-    textColor: '#FFFFFF',
-    coverImage: '/covers/navy.png',
+    background: '#12354E',
+    giant: '#F99D1B',
+    ink: '#FFEFAE',
+    image: '/covers/navy.webp',
   },
   {
     id: 'pink',
     name: 'Pink',
-    hex: '#F27291',
-    textColor: '#141413',
-    coverImage: '/covers/pink.png',
+    background: '#F27291',
+    giant: '#FBE6A0',
+    ink: '#4E1D4C',
+    image: '/covers/pink.webp',
   },
   {
     id: 'yellow',
     name: 'Yellow',
-    hex: '#FFD23F',
-    textColor: '#141413',
-    coverImage: '/covers/yellow.png',
+    background: '#FFD23F',
+    giant: '#2448C9',
+    ink: '#1D2F7A',
+    image: '/covers/yellow.webp',
   },
   {
     id: 'violet',
     name: 'Violet',
-    hex: '#6B47E0',
-    textColor: '#FFFFFF',
-    coverImage: '/covers/violet.png',
+    background: '#6B47E0',
+    giant: '#FFF07A',
+    ink: '#FFFDF2',
+    image: '/covers/violet.webp',
   },
   {
     id: 'emerald',
     name: 'Emerald',
-    hex: '#0F8F55',
-    textColor: '#FFFFFF',
-    coverImage: '/covers/emerald.png',
+    background: '#0F8F55',
+    giant: '#FFD3DF',
+    ink: '#FFF6F8',
+    image: '/covers/emerald.webp',
   },
-];
+] as const;
+
+export type CoverColour = (typeof coverColours)[number]['id'];
+export type CoverOption = (typeof coverColours)[number];
 
 export const defaultColour: CoverColour = 'coral';
 
-export function getCoverByColour(colour: CoverColour): CoverOption {
-  return coverColours.find(c => c.id === colour) || coverColours[0];
+export function getCoverById(id: CoverColour): CoverOption {
+  return coverColours.find((colour) => colour.id === id) ?? coverColours[0];
 }
 
-/**
- * Site-wide design tokens - neutral palette
- */
 export const siteTheme = {
-  colors: {
-    background: '#F8F6F1',      // Warm off-white
-    text: '#141413',            // Near-black
-    textMuted: '#5A5A58',       // Muted text
-    border: '#E5E3DE',          // Subtle border
-    white: '#FFFFFF',
-    accent: '#F48067',          // Coral as default accent
-  },
-  fonts: {
-    heading: 'Anton',           // Big headings
-    body: 'DM Sans',            // Body text
-    emphasis: 'Fraunces',       // Italic emphasis
-  },
-};
+  cream: '#F6F0E7',
+  navy: '#051230',
+  coral: '#F48067',
+} as const;

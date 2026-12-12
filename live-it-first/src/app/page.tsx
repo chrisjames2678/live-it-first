@@ -1,36 +1,41 @@
-/**
- * Live It First - Homepage
- * 
- * Section order per new brief:
- * 1. Hero (with colour picker)
- * 2. How it Works
- * 3. What's Inside
- * 4. Why it Works
- * 5. Choose Your Colour (buy section)
- * 6. A Thoughtful Gift
- * 7. FAQ
- */
-
+import type { Metadata } from 'next';
+import { JournalProvider } from '@/components/journal-provider';
+import { JsonLd } from '@/components/json-ld';
 import {
+  Buy,
+  Colours,
+  FAQ,
   Hero,
   HowItWorks,
-  WhatsInside,
+  Inside,
+  Journey,
+  Lifestyle,
+  MobileBuyBar,
+  Statement,
+  Ticker,
   WhyItWorks,
-  ChooseColour,
-  ThoughtfulGift,
-  FAQ,
 } from '@/components/sections';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default function Home() {
   return (
-    <>
+    <JournalProvider>
+      <JsonLd />
       <Hero />
+      <Ticker />
+      <Statement />
       <HowItWorks />
-      <WhatsInside />
+      <Journey />
+      <Buy />
+      <Colours />
       <WhyItWorks />
-      <ChooseColour />
-      <ThoughtfulGift />
+      <Inside />
+      <Lifestyle />
       <FAQ />
-    </>
+      <MobileBuyBar />
+    </JournalProvider>
   );
 }

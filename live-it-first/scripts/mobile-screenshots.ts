@@ -42,7 +42,7 @@ async function takeScreenshots() {
   console.log('✅ Saved: mobile-390-above-fold.png (above fold)');
 
   // Check if eyebrow is visible in viewport
-  const eyebrow = await mobilePage.locator('.eyebrow').first();
+  const eyebrow = await mobilePage.locator('.kick').first();
   const eyebrowBounds = await eyebrow.boundingBox();
   if (eyebrowBounds && eyebrowBounds.y < 844) {
     console.log(`✅ Eyebrow visible above fold at y=${eyebrowBounds.y}px`);
@@ -51,7 +51,7 @@ async function takeScreenshots() {
   }
 
   // Check if primary CTA is visible
-  const cta = await mobilePage.locator('a.btn-primary').first();
+  const cta = await mobilePage.locator('.hero-ctas .btn').first();
   const ctaBounds = await cta.boundingBox();
   if (ctaBounds && ctaBounds.y + ctaBounds.height < 844) {
     console.log(`✅ Primary CTA visible above fold at y=${ctaBounds.y}px (bottom: ${ctaBounds.y + ctaBounds.height}px)`);

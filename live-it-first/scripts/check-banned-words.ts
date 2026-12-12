@@ -78,6 +78,7 @@ const ACCEPTABLE_CONTEXT_PATTERNS = [
 const CONTENT_PATHS = [
   'src/lib/copy.ts',
   'src/lib/config.ts',
+  'src/lib/journal.ts',
   'src/components',
   'src/app',
 ];

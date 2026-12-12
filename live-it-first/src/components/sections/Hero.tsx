@@ -1,136 +1,90 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { copy } from '@/lib/copy';
-import { coverColours, defaultColour, type CoverColour } from '@/lib/theme';
+import { coverColours } from '@/lib/theme';
+import { ColourSwatches } from '@/components/colour-swatches';
+import { useJournal } from '@/components/journal-provider';
 
-interface HeroProps {
-  selectedColour: CoverColour;
-  onColourChange: (colour: CoverColour) => void;
-}
+export function Hero() {
+  const { colourIndex } = useJournal();
+  const colour = coverColours[colourIndex] ?? coverColours[0];
+  const [displayIndex, setDisplayIndex] = useState(colourIndex);
+  const [isVisible, setIsVisible] = useState(true);
+  const displayed = coverColours[displayIndex] ?? coverColours[0];
 
-export function Hero({ selectedColour, onColourChange }: HeroProps) {
-  const selectedCover = coverColours.find(c => c.id === selectedColour) || coverColours[0];
+  useEffect(() => {
+    if (displayIndex === colourIndex) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      const timeout = window.setTimeout(() => setDisplayIndex(colourIndex), 0);
+      return () => window.clearTimeout(timeout);
+    }
+
+    const hide = window.setTimeout(() => setIsVisible(false), 0);
+    const show = window.setTimeout(() => {
+      setDisplayIndex(colourIndex);
+      setIsVisible(true);
+    }, 180);
+
+    return () => {
+      window.clearTimeout(hide);
+      window.clearTimeout(show);
+    };
+  }, [colourIndex, displayIndex]);
 
   return (
-    <section id="hero" className="pt-20 pb-8 md:pt-24 md:pb-12 lg:pt-28 lg:pb-16">
-      <div className="container">
-        {/* Mobile-first: eyebrow and CTA visible above fold on 390px */}
-        <div className="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
-          {/* Content */}
-          <div className="mb-6 lg:mb-0">
-            {/* Eyebrow - must be visible above fold on mobile */}
-            <p className="eyebrow mb-3 md:mb-4">
-              {copy.hero.eyebrow}
-            </p>
-
-            {/* H1 - the only H1 on the page */}
-            <h1 className="heading-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl mb-4 md:mb-6">
-              {copy.hero.title}
-            </h1>
-
-            {/* Subhead in Fraunces italic */}
-            <p className="font-emphasis text-xl md:text-2xl lg:text-3xl mb-4 md:mb-6">
-              {copy.hero.subhead}
-            </p>
-
-            {/* Body text - hidden on very small screens to keep CTA above fold */}
-            <p className="text-base md:text-lg text-[var(--color-text-muted)] mb-6 md:mb-8 max-w-lg hidden sm:block">
-              {copy.hero.body}
-            </p>
-
-            {/* Primary CTA - must be visible above fold on mobile */}
-            <div className="flex flex-wrap gap-3 mb-6 lg:mb-8">
-              <a href="#choose-colour" className="btn btn-primary">
-                {copy.hero.primaryCta}
-              </a>
-              <a href="#whats-inside" className="btn btn-secondary">
-                {copy.hero.secondaryCta}
-              </a>
-            </div>
-
-            {/* Strapline */}
-            <p className="font-emphasis text-sm md:text-base text-[var(--color-text-muted)] hidden sm:block">
-              {copy.hero.strapline}
-            </p>
-          </div>
-
-          {/* Covers - fanned stack on desktop, row on mobile */}
-          <div className="relative">
-            {/* Mobile: horizontal scroll of covers */}
-            <div className="flex gap-3 overflow-x-auto pb-4 lg:hidden snap-x snap-mandatory">
-              {coverColours.map((cover) => (
-                <button
-                  key={cover.id}
-                  onClick={() => onColourChange(cover.id)}
-                  className={`flex-shrink-0 snap-center transition-all ${
-                    selectedColour === cover.id ? 'scale-105 ring-2 ring-[var(--color-text)] ring-offset-2' : ''
-                  }`}
-                  aria-label={`Select ${cover.name} cover`}
-                >
-                  <Image
-                    src={cover.coverImage}
-                    alt={`${cover.name} cover`}
-                    width={140}
-                    height={198}
-                    className="object-contain"
-                  />
-                </button>
-              ))}
-            </div>
-
-            {/* Desktop: fanned stack */}
-            <div className="hidden lg:block relative h-[500px]">
-              {coverColours.map((cover, index) => {
-                const isSelected = selectedColour === cover.id;
-                const rotation = (index - 2.5) * 8;
-                const translateX = (index - 2.5) * 60;
-                const zIndex = isSelected ? 10 : 6 - Math.abs(index - 2.5);
-                
-                return (
-                  <button
-                    key={cover.id}
-                    onClick={() => onColourChange(cover.id)}
-                    className="absolute left-1/2 top-1/2 transition-all duration-300 hover:scale-105"
-                    style={{
-                      transform: `translate(-50%, -50%) translateX(${translateX}px) rotate(${isSelected ? 0 : rotation}deg)`,
-                      zIndex: isSelected ? 10 : zIndex,
-                    }}
-                    aria-label={`Select ${cover.name} cover`}
-                  >
-                    <Image
-                      src={cover.coverImage}
-                      alt={`${cover.name} cover`}
-                      width={200}
-                      height={283}
-                      className={`object-contain shadow-lg transition-shadow ${
-                        isSelected ? 'shadow-2xl' : ''
-                      }`}
-                      priority={index < 3}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Colour name indicator */}
-            <p className="text-center mt-4 text-sm font-medium">
-              {selectedCover.name}
-            </p>
-          </div>
+    <section className="hero" id="top">
+      <div className="hero-copy">
+        <p className="kick">30 DAYS. ONE GOAL.</p>
+        <h1 className="an">
+          LIVE IT
+          <br />
+          FIRST<span>.</span>
+        </h1>
+        <p className="fr">Thirty memories from your future.</p>
+        <p className="hero-lead">
+          A practical, guided journal to create 30 vivid visualisations of your goal: scenes you
+          can replay in your mind, again and again, until it&apos;s real.
+        </p>
+        <div className="hero-ctas">
+          <a className="btn" href="#buy">
+            Choose your colour
+          </a>
+          <a className="btn btn-ghost" href="#inside">
+            See inside
+          </a>
         </div>
+      </div>
+      <div
+        className="stage"
+        style={{
+          ['--g' as string]: colour.background,
+          ['--t' as string]: colour.giant,
+          ['--k' as string]: colour.ink,
+        }}
+      >
+        <div className="giant" aria-hidden="true">
+          LIVE
+          <br />
+          IT
+          <br />
+          FIRST.
+        </div>
+        <Image
+          className="hero-book"
+          src={displayed.image}
+          alt={`Live It First journal, ${displayed.name} cover`}
+          width={700}
+          height={992}
+          priority
+          sizes="380px"
+          style={{ opacity: isVisible ? 1 : 0 }}
+        />
+        <ColourSwatches variant="stage" />
+        <p className="stage-name">{colour.name}</p>
       </div>
     </section>
   );
-}
-
-export function HeroWrapper() {
-  return <HeroWithState />;
-}
-
-function HeroWithState() {
-  const [selectedColour, setSelectedColour] = useState<CoverColour>(defaultColour);
-  
-  return <Hero selectedColour={selectedColour} onColourChange={setSelectedColour} />;
 }

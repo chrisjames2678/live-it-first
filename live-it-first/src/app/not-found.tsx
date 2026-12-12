@@ -1,23 +1,20 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { copy } from '@/lib/copy';
-import { siteConfig } from '@/lib/config';
-import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: `${copy.notFound.title} — ${siteConfig.name}`,
+  title: copy.notFound.title,
+  robots: { index: false, follow: false },
 };
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center">
-      <div className="container text-center py-24">
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6">
-          {copy.notFound.title}
-        </h1>
-        <p className="text-lg text-[var(--color-text-muted)] mb-10 max-w-md mx-auto">
-          {copy.notFound.body}
-        </p>
-        <Link href="/" className="btn btn-primary">
+    <div className="not-found">
+      <div className="wrap">
+        <p className="cap">404</p>
+        <h1 className="an">PAGE NOT FOUND.</h1>
+        <p>{copy.notFound.body}</p>
+        <Link className="btn" href="/">
           {copy.notFound.button}
         </Link>
       </div>
