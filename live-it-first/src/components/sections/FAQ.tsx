@@ -11,17 +11,17 @@ export function FAQ() {
   };
 
   return (
-    <section id="faq" className="section-padding border-t border-[var(--color-rule)]">
+    <section id="faq" className="section-padding bg-[var(--color-white)]">
       <div className="container">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-12">
-            <p className="eyebrow mb-4">{copy.faq.eyebrow}</p>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
+            <p className="eyebrow mb-3">{copy.faq.eyebrow}</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold">
               {copy.faq.title}
             </h2>
           </div>
 
-          <div className="divide-y divide-[var(--color-rule)]">
+          <div className="divide-y divide-[var(--color-border)]">
             {copy.faq.items.map((item, index) => (
               <FAQItem
                 key={index}
@@ -57,21 +57,21 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
         aria-expanded={isOpen}
         aria-controls={id}
       >
-        <span className="text-lg font-medium text-[var(--color-text)]">
+        <span className="text-lg font-medium">
           {question}
         </span>
         <span className="flex-shrink-0 mt-1 text-[var(--color-text-muted)]">
           <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
             className={`transition-transform duration-200 ${isOpen ? 'rotate-45' : ''}`}
           >
-            <line x1="8" y1="2" x2="8" y2="14" />
-            <line x1="2" y1="8" x2="14" y2="8" />
+            <line x1="10" y1="4" x2="10" y2="16" />
+            <line x1="4" y1="10" x2="16" y2="10" />
           </svg>
         </span>
       </button>

@@ -1,12 +1,7 @@
-export { Hero } from './Hero';
-export { Intro } from './Intro';
-export { Journal } from './Journal';
-export { Inside } from './Inside';
-export { How } from './How';
-export { SeeInside } from './SeeInside';
-export { Evidence } from './Evidence';
-export { WhoFor } from './WhoFor';
-export { Reviews } from './Reviews';
-export { Buy } from './Buy';
+export { HeroWrapper as Hero } from './Hero';
+export { HowItWorks } from './HowItWorks';
+export { WhatsInside } from './WhatsInside';
+export { WhyItWorks } from './WhyItWorks';
+export { ChooseColour } from './ChooseColour';
+export { ThoughtfulGift } from './ThoughtfulGift';
 export { FAQ } from './FAQ';
-export { CTA } from './CTA';

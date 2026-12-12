@@ -1,36 +1,41 @@
 @import "tailwindcss";
 
 /**
- * Theme B 'Ground Line' - Default
- * Colors: ochre #D99E3E, forest #1F4536, cream #F3EBDD
- * Fonts: Fraunces + DM Sans
+ * Live It First - Neutral Design System
  * 
- * To switch themes, update src/lib/theme.ts and this file.
- * See README.md for theme alternatives.
+ * Warm off-white background, near-black text.
+ * The six cover colours supply the visual interest.
+ * Typography: Anton (headings), DM Sans (body), Fraunces (emphasis)
  */
 
 :root {
-  /* Theme B: Ground Line (default) */
-  --color-primary: #D99E3E;
-  --color-secondary: #1F4536;
-  --color-background: #F3EBDD;
-  --color-text: #1F4536;
-  --color-text-muted: #4A6355;
-  --color-accent: #1F4536;
-  --color-rule: #C8C0B4;
+  --color-background: #F8F6F1;
+  --color-text: #141413;
+  --color-text-muted: #5A5A58;
+  --color-border: #E5E3DE;
+  --color-white: #FFFFFF;
+  --color-accent: #F48067;
   
-  --font-heading: 'Fraunces', serif;
+  /* Cover colours */
+  --color-coral: #F48067;
+  --color-navy: #12354E;
+  --color-pink: #F27291;
+  --color-yellow: #FFD23F;
+  --color-violet: #6B47E0;
+  --color-emerald: #0F8F55;
+  
+  --font-heading: 'Anton', sans-serif;
   --font-body: 'DM Sans', sans-serif;
+  --font-emphasis: 'Fraunces', serif;
 }
 
 @theme inline {
-  --color-primary: var(--color-primary);
-  --color-secondary: var(--color-secondary);
   --color-background: var(--color-background);
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-white: var(--color-white);
   --color-accent: var(--color-accent);
-  --color-rule: var(--color-rule);
 }
 
 * {
@@ -62,15 +67,32 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* Anton for big headings */
+h1, .heading-display {
   font-family: var(--font-heading);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+/* DM Sans for body and smaller headings */
+h2, h3, h4, h5, h6 {
+  font-family: var(--font-body);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.2;
+}
+
+/* Fraunces italic for emphasis/straplines */
+.font-emphasis {
+  font-family: var(--font-emphasis);
+  font-style: italic;
+  font-weight: 400;
 }
 
 /* Focus styles for accessibility */
 :focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
 
@@ -79,7 +101,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   top: -40px;
   left: 0;
-  background: var(--color-secondary);
+  background: var(--color-text);
   color: var(--color-background);
   padding: 8px 16px;
   z-index: 100;
@@ -101,12 +123,10 @@ section {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.5rem;
+  padding: 1rem 2rem;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
   text-decoration: none;
   border: none;
   cursor: pointer;
@@ -119,96 +139,80 @@ section {
 }
 
 .btn-primary {
-  background: var(--color-secondary);
+  background: var(--color-text);
   color: var(--color-background);
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 .btn-secondary {
   background: transparent;
-  color: var(--color-secondary);
-  border: 1px solid var(--color-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
 }
 
 .btn-secondary:hover {
-  background: var(--color-secondary);
+  background: var(--color-text);
   color: var(--color-background);
 }
 
-/* Inverted buttons for primary-colored sections */
-.btn-inverted {
-  background: var(--color-background);
-  color: var(--color-secondary);
-}
-
-.btn-inverted:hover {
-  opacity: 0.9;
-}
-
-.btn-inverted-outline {
-  background: transparent;
-  color: var(--color-background);
-  border: 1px solid var(--color-background);
-}
-
-.btn-inverted-outline:hover {
-  background: var(--color-background);
-  color: var(--color-secondary);
+.btn-sm {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
 }
 
 /* Eyebrow text */
 .eyebrow {
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
 /* Section padding */
 .section-padding {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
-@media (min-width: 810px) {
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
   .section-padding {
     padding-top: 8rem;
     padding-bottom: 8rem;
   }
 }
 
-@media (min-width: 1200px) {
-  .section-padding {
-    padding-top: 10rem;
-    padding-bottom: 10rem;
-  }
-}
-
 /* Container */
 .container {
   width: 100%;
-  max-width: 1360px;
+  max-width: 1280px;
   margin: 0 auto;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
 }
 
-@media (min-width: 540px) {
+@media (min-width: 640px) {
   .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
@@ -218,35 +222,69 @@ section {
 }
 
 .prose p {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .prose p:last-child {
   margin-bottom: 0;
 }
 
-/* Hairline rule */
-.hairline {
-  border: none;
-  border-top: 1px solid var(--color-rule);
-}
-
-/* 30-day grid */
-.day-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.75rem;
-}
-
-.day-grid .day-circle {
-  width: 100%;
-  aspect-ratio: 1;
+/* Colour swatch */
+.colour-swatch {
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
-  border: 2px solid var(--color-secondary);
-  background: transparent;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.day-grid .day-circle.day-one {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+.colour-swatch:hover {
+  transform: scale(1.1);
+}
+
+.colour-swatch.selected {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-text);
+}
+
+/* Format toggle */
+.format-toggle {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+.format-toggle button {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.format-toggle button.active {
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+/* Card styles */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 1.5rem;
+}
+
+/* Interior spread placeholder */
+.interior-preview {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  aspect-ratio: 16/10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
 }

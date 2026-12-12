@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import { Fraunces, DM_Sans } from 'next/font/google';
+import { Anton, DM_Sans, Fraunces } from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/lib/config';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 
-const fraunces = Fraunces({
-  variable: '--font-fraunces',
+const anton = Anton({
+  variable: '--font-anton',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: '400',
   display: 'swap',
 });
 
@@ -16,6 +16,14 @@ const dmSans = DM_Sans({
   variable: '--font-dm-sans',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+
+const fraunces = Fraunces({
+  variable: '--font-fraunces',
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
   display: 'swap',
 });
 
@@ -32,10 +40,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/covers/B_front.png',
+        url: '/covers/coral.png',
         width: 1240,
         height: 1754,
-        alt: `${siteConfig.name} - ${siteConfig.keyLines.tagline}`,
+        alt: `${siteConfig.name} - ${siteConfig.keyLines.strapline}`,
       },
     ],
   },
@@ -43,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.name} — ${siteConfig.subtitle}`,
     description: siteConfig.description,
-    images: ['/covers/B_front.png'],
+    images: ['/covers/coral.png'],
   },
   robots: {
     index: true,
@@ -55,7 +63,7 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   other: {
-    'theme-color': '#D99E3E',
+    'theme-color': '#F8F6F1',
   },
 };
 
@@ -63,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en-GB"
-      className={`${fraunces.variable} ${dmSans.variable} h-full`}
+      className={`${anton.variable} ${dmSans.variable} ${fraunces.variable} h-full`}
     >
       <head>
         <BookJsonLd />
@@ -93,22 +101,16 @@ function BookJsonLd() {
         bookFormat: 'https://schema.org/Paperback',
         numberOfPages: 152,
         description:
-          'A 30-day guided journal that helps you step inside the life you want, before it arrives. Every prompt is grounded in what psychology tells us about visualisation, attention and achieving your goals.',
-        // TODO: Add ISBN when available
-        // isbn: '',
-        // TODO: Add author when confirmed
-        // author: { '@type': 'Person', name: '' },
+          'A 30-day guided journal to create vivid visualisations of your goal. 152 pages of guided prompts based on psychology research.',
         publisher: { '@type': 'Organization', name: siteConfig.publisher },
         workExample: [
           {
             '@type': 'Book',
             bookFormat: 'https://schema.org/Paperback',
-            // TODO: Add ISBN when available
           },
           {
             '@type': 'Book',
             bookFormat: 'https://schema.org/Hardcover',
-            // TODO: Add ISBN when available
           },
         ],
       },
@@ -116,8 +118,8 @@ function BookJsonLd() {
         '@type': 'Product',
         name: `${siteConfig.name}: ${siteConfig.subtitle}`,
         description:
-          'A practical 30-day guided journal. Paperback or hardback. Printed in the UK to order.',
-        image: [`${siteConfig.url}/covers/B_front.png`],
+          'A practical 30-day guided visualisation journal. Available in six colours, paperback or hardback. Printed in the UK.',
+        image: [`${siteConfig.url}/covers/coral.png`],
         brand: { '@type': 'Brand', name: siteConfig.name },
         offers: [
           {
@@ -127,7 +129,7 @@ function BookJsonLd() {
             price: '15.00',
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
-            url: siteConfig.buyUrl,
+            url: siteConfig.defaultBuyUrl,
           },
           {
             '@type': 'Offer',
@@ -136,7 +138,7 @@ function BookJsonLd() {
             price: '22.99',
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
-            url: siteConfig.buyUrl,
+            url: siteConfig.defaultBuyUrl,
           },
         ],
       },

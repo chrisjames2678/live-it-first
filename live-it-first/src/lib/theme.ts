@@ -1,111 +1,86 @@
 /**
  * Theme configuration for Live It First
  * 
- * Default: Theme B 'Ground Line'
- * 
- * To switch themes, change the ACTIVE_THEME export below.
- * See README.md for theme alternatives.
+ * New neutral design with 6 cover colour options.
+ * The site itself is neutral (warm off-white) so the covers supply the colour.
  */
 
-export type ThemeId = 'B' | 'A' | 'C';
+export type CoverColour = 'coral' | 'navy' | 'pink' | 'yellow' | 'violet' | 'emerald';
 
-interface ThemeConfig {
-  id: ThemeId;
+export interface CoverOption {
+  id: CoverColour;
   name: string;
-  codename: string;
-  colors: {
-    primary: string;      // Main brand colour (hero background, buttons)
-    secondary: string;    // Accent colour (text on primary, secondary elements)
-    background: string;   // Page background
-    text: string;         // Body text on background
-    textMuted: string;    // Secondary text
-    accent?: string;      // Optional accent (e.g., Day 1 dot)
-  };
-  fonts: {
-    heading: string;      // Google Fonts name for headings
-    body: string;         // Google Fonts name for body
-  };
-  coverImage: string;     // Path to cover front image
+  hex: string;
+  textColor: string; // For contrast on the cover
+  coverImage: string;
 }
 
-export const themes: Record<ThemeId, ThemeConfig> = {
-  B: {
-    id: 'B',
-    name: 'Ground Line',
-    codename: 'ground-line',
-    colors: {
-      primary: '#D99E3E',     // Ochre
-      secondary: '#1F4536',    // Forest
-      background: '#F3EBDD',   // Cream
-      text: '#1F4536',         // Forest (for text on cream)
-      textMuted: '#4A6355',    // Muted forest
-    },
-    fonts: {
-      heading: 'Fraunces',     // Soft, semibold
-      body: 'DM Sans',
-    },
-    coverImage: '/covers/B_front.png',
+export const coverColours: CoverOption[] = [
+  {
+    id: 'coral',
+    name: 'Coral',
+    hex: '#F48067',
+    textColor: '#141413',
+    coverImage: '/covers/coral.png',
   },
-  A: {
-    id: 'A',
-    name: 'Thirty Scenes',
-    codename: 'thirty-scenes',
-    colors: {
-      primary: '#F2ECE1',      // Cream
-      secondary: '#7A2430',    // Oxblood
-      background: '#F2ECE1',   // Cream
-      text: '#1E1B18',         // Ink
-      textMuted: '#4A4542',    // Muted ink
-      accent: '#7A2430',       // Oxblood for Day 1 dot
-    },
-    fonts: {
-      heading: 'Instrument Serif',
-      body: 'Inter Tight',
-    },
-    coverImage: '/covers/A_front.png',
+  {
+    id: 'navy',
+    name: 'Navy',
+    hex: '#12354E',
+    textColor: '#FFFFFF',
+    coverImage: '/covers/navy.png',
   },
-  C: {
-    id: 'C',
-    name: 'First, in Italics',
-    codename: 'first-in-italics',
-    colors: {
-      primary: '#C4452D',      // Terracotta
-      secondary: '#F5EDE1',    // Cream
-      background: '#F5EDE1',   // Cream
-      text: '#C4452D',         // Terracotta (for text on cream)
-      textMuted: '#8A5A4E',    // Muted terracotta
-      accent: '#F2C6B4',       // Blush
-    },
-    fonts: {
-      heading: 'Bricolage Grotesque',
-      body: 'Inter Tight',
-    },
-    coverImage: '/covers/C_front.png',
+  {
+    id: 'pink',
+    name: 'Pink',
+    hex: '#F27291',
+    textColor: '#141413',
+    coverImage: '/covers/pink.png',
+  },
+  {
+    id: 'yellow',
+    name: 'Yellow',
+    hex: '#FFD23F',
+    textColor: '#141413',
+    coverImage: '/covers/yellow.png',
+  },
+  {
+    id: 'violet',
+    name: 'Violet',
+    hex: '#6B47E0',
+    textColor: '#FFFFFF',
+    coverImage: '/covers/violet.png',
+  },
+  {
+    id: 'emerald',
+    name: 'Emerald',
+    hex: '#0F8F55',
+    textColor: '#FFFFFF',
+    coverImage: '/covers/emerald.png',
+  },
+];
+
+export const defaultColour: CoverColour = 'coral';
+
+export function getCoverByColour(colour: CoverColour): CoverOption {
+  return coverColours.find(c => c.id === colour) || coverColours[0];
+}
+
+/**
+ * Site-wide design tokens - neutral palette
+ */
+export const siteTheme = {
+  colors: {
+    background: '#F8F6F1',      // Warm off-white
+    text: '#141413',            // Near-black
+    textMuted: '#5A5A58',       // Muted text
+    border: '#E5E3DE',          // Subtle border
+    white: '#FFFFFF',
+    accent: '#F48067',          // Coral as default accent
+  },
+  fonts: {
+    heading: 'Anton',           // Big headings
+    body: 'DM Sans',            // Body text
+    emphasis: 'Fraunces',       // Italic emphasis
   },
 };
-
-/**
- * Active theme - change this to switch the entire site's appearance
- */
-export const ACTIVE_THEME: ThemeId = 'B';
-
-export const theme = themes[ACTIVE_THEME];
-
-/**
- * CSS custom properties for the active theme
- */
-export function getThemeCSSVariables(): string {
-  const t = theme;
-  return `
-    :root {
-      --color-primary: ${t.colors.primary};
-      --color-secondary: ${t.colors.secondary};
-      --color-background: ${t.colors.background};
-      --color-text: ${t.colors.text};
-      --color-text-muted: ${t.colors.textMuted};
-      --color-accent: ${t.colors.accent || t.colors.secondary};
-      --font-heading: '${t.fonts.heading}', serif;
-      --font-body: '${t.fonts.body}', sans-serif;
-    }
-  `.trim();
-}
