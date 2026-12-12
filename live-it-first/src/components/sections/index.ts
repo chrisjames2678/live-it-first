@@ -1,0 +1,12 @@
+export { Hero } from './Hero';
+export { Ticker } from './Ticker';
+export { Statement } from './Statement';
+export { HowItWorks } from './HowItWorks';
+export { Journey } from './Journey';
+export { Buy } from './Buy';
+export { Colours } from './Colours';
+export { WhyItWorks } from './WhyItWorks';
+export { Inside } from './Inside';
+export { Lifestyle } from './Lifestyle';
+export { FAQ } from './FAQ';
+export { MobileBuyBar } from './MobileBuyBar';
