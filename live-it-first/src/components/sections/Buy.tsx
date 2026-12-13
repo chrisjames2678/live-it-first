@@ -17,7 +17,7 @@ export function Buy() {
   const format = getFormat(formatId);
 
   return (
-    <section className="feature" id="buy">
+    <section className="feature">
       <div className="feature-photo">
         <Image
           src="/images/coral-front-back.webp"
@@ -29,7 +29,7 @@ export function Buy() {
       </div>
       <div className="feature-info">
         <p className="cap">The journal</p>
-        <h2>A practical, guided journal for one goal.</h2>
+        <h2 id="buy">A practical, guided journal for one goal.</h2>
         <p>
           Thirty scenes, five sections and a page to write each one. By Day 30, you&apos;ll have a
           story of your future you can replay whenever you need it.

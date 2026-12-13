@@ -567,7 +567,10 @@ section {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 80px;
+}
+
+#buy {
+  scroll-margin-top: 12px;
 }
 
 .feature-photo {
