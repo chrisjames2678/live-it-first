@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HashLink } from '@/components/hash-link';
 
 export function Footer() {
   return (
@@ -10,7 +11,7 @@ export function Footer() {
           <span>
             <Link href="/terms#delivery">Delivery &amp; returns</Link>
             {' · '}
-            <Link href="/#faq">Contact</Link>
+            <HashLink href="/#faq">Contact</HashLink>
             {' · '}
             <Link href="/privacy">Privacy</Link>
           </span>

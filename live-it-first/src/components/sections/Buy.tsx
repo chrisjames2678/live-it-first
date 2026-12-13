@@ -17,7 +17,7 @@ export function Buy() {
   const format = getFormat(formatId);
 
   return (
-    <section className="feature" id="buy">
+    <section className="feature">
       <div className="feature-photo">
         <Image
           src="/images/coral-front-back.webp"
@@ -27,31 +27,9 @@ export function Buy() {
           sizes="(max-width: 900px) 100vw, 640px"
         />
       </div>
-      <div className="feature-info">
+      <div className="feature-info" id="buy">
         <p className="cap">The journal</p>
         <h2>A practical, guided journal for one goal.</h2>
-        <p>
-          Thirty scenes, five sections and a page to write each one. By Day 30, you&apos;ll have a
-          story of your future you can replay whenever you need it.
-        </p>
-        <dl className="spec">
-          <div>
-            <dt>Size</dt>
-            <dd>{siteConfig.product.specs.size}</dd>
-          </div>
-          <div>
-            <dt>Pages</dt>
-            <dd>{siteConfig.product.specs.pages}</dd>
-          </div>
-          <div>
-            <dt>Daily time</dt>
-            <dd>{siteConfig.product.specs.dailyTime}</dd>
-          </div>
-          <div>
-            <dt>Cover</dt>
-            <dd>{colour.name}</dd>
-          </div>
-        </dl>
         <p className="cap field-label">Colour</p>
         <ColourSwatches variant="buy" />
         <p className="cap field-label">Format</p>
@@ -77,6 +55,28 @@ export function Buy() {
             <span className="sr-only">. Opens Stripe Checkout.</span>
           </a>
         </div>
+        <p>
+          Thirty scenes, five sections and a page to write each one. By Day 30, you&apos;ll have a
+          story of your future you can replay whenever you need it.
+        </p>
+        <dl className="spec">
+          <div>
+            <dt>Size</dt>
+            <dd>{siteConfig.product.specs.size}</dd>
+          </div>
+          <div>
+            <dt>Pages</dt>
+            <dd>{siteConfig.product.specs.pages}</dd>
+          </div>
+          <div>
+            <dt>Daily time</dt>
+            <dd>{siteConfig.product.specs.dailyTime}</dd>
+          </div>
+          <div>
+            <dt>Cover</dt>
+            <dd>{colour.name}</dd>
+          </div>
+        </dl>
         <p className="cap field-label shipping-label">Delivery</p>
         <ul className="shipping">
           <li>
