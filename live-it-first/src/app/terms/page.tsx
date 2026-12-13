@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalArticle } from '@/components/legal-article';
-import { siteConfig } from '@/lib/config';
+import { delivery, siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Terms',
@@ -29,9 +29,10 @@ export default function TermsPage() {
       </p>
       <h2 id="delivery">Delivery and returns</h2>
       <p>
-        The product page says UK delivery is included. That line, and the prices beside it, still
-        need a final check against the Etsy listing before we treat them as confirmed. Delivery
-        times are not confirmed yet. You should receive tracking when a copy ships.
+        Paperback is £16.99 and hardback is £24.99. Each copy is printed to order by{' '}
+        {siteConfig.publisher}. {delivery.uk.label} is {delivery.uk.price}. {delivery.uk.confirmation}{' '}
+        {delivery.international.label} is {delivery.international.price}.{' '}
+        {delivery.international.confirmation}
       </p>
       <p>
         If a copy arrives damaged, email us and we will replace it or refund it. Because each
@@ -39,7 +40,9 @@ export default function TermsPage() {
         started. Your statutory rights under UK consumer law are unaffected.
       </p>
       <p>
-        Checkout happens on Etsy. Etsy&apos;s terms apply to the payment, as well as these terms.
+        Checkout happens on Stripe. Stripe&apos;s terms apply to the payment, as well as these
+        terms. You can also order from our{' '}
+        <a href={siteConfig.etsyListingUrl}>Etsy listing</a>, where Etsy&apos;s terms apply.
       </p>
       <h2>Liability</h2>
       <p>
