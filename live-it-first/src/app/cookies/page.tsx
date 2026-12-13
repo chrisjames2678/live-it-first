@@ -18,10 +18,11 @@ export default function CookiesPage() {
         short-lived technical cookie so the site can load. You can block cookies in your browser.
         The pages will still open.
       </p>
-      <h2>Etsy</h2>
+      <h2>Stripe and Etsy</h2>
       <p>
-        If you follow a buy link, you leave this site for Etsy. Etsy sets its own cookies under
-        its own policy.
+        If you follow an order link, you leave this site for Stripe Checkout. Stripe sets its own
+        cookies under its own policy. The same is true if you open the{' '}
+        <a href={siteConfig.etsyListingUrl}>Etsy listing</a>.
       </p>
       <h2>Contact</h2>
       <p>

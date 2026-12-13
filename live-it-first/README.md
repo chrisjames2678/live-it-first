@@ -17,8 +17,8 @@ npm run check:words
 
 ## Before pointing the domain
 
-Prices on the page (£16.99 paperback, £24.99 hardback) are the mockup prices and are labelled “to be confirmed”. Every colour currently links to one Etsy listing. The contact address `hello@liveitfirstjournal.com` is not confirmed. Privacy, terms and cookies are drafts.
+Paperback is £16.99 and hardback is £24.99. Each of the 12 cover and format combinations links to its own Stripe Checkout Payment Link. UK Standard Delivery is £3.95 (7–11 business days, including printing) and International Standard Delivery is £6.95 (10–15 business days). An Etsy listing remains as a secondary link. The contact address `hello@liveitfirstjournal.com` is not confirmed. Privacy, terms and cookies are drafts.
 
 ## Copy
 
-Homepage wording is in `src/lib/journal.ts`. Prices, the Etsy URL and the contact address are in `src/lib/config.ts`.
+Homepage wording is in `src/lib/journal.ts`. Prices, Stripe Payment Links, delivery and the contact address are in `src/lib/config.ts`. Buyers return to `/thank-you` after payment.

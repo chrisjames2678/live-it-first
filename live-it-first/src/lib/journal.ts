@@ -2,6 +2,8 @@
  * Homepage copy, in the order and wording of the mockup.
  */
 
+import { delivery, siteConfig } from './config';
+
 export const tickerItems = [
   'VISUALISE IT',
   'WRITE IT',
@@ -176,8 +178,7 @@ export const faqItems = [
   },
   {
     question: 'How long does delivery take?',
-    answer:
-      'Each journal is printed to order in the UK. Delivery times to be confirmed.',
+    answer: `Each copy is printed to order by ${siteConfig.publisher}. ${delivery.uk.label} is ${delivery.uk.price} and typically arrives within ${delivery.uk.window}. ${delivery.international.label} is ${delivery.international.price} and typically arrives within ${delivery.international.window}.`,
   },
 ] as const;
 

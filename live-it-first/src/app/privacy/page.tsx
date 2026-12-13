@@ -18,16 +18,24 @@ export default function PrivacyPage() {
         handle information when you visit {siteConfig.url.replace('https://', '')}.
       </p>
       <h2>What this website collects</h2>
-      <p>The site itself is a brochure. It does not take payment and it does not run a newsletter.</p>
+      <p>
+        The site itself is a brochure. It does not take payment on these pages, and it does not
+        run a newsletter.
+      </p>
       <ul>
         <li>Information you send if you email us</li>
         <li>Standard server logs from the host, such as browser type and pages requested</li>
       </ul>
       <h2>Buying the journal</h2>
       <p>
-        Purchases go to our Etsy listing. Etsy collects the name, address, payment and message
-        details needed to fulfil the order, under Etsy&apos;s own privacy policy. We do not see
-        your card details.
+        Orders open in Stripe Checkout. Stripe collects the name, address and payment details
+        needed to take payment and deliver the journal, and emails your receipt, under
+        Stripe&apos;s own privacy policy. We do not see your card details.
+      </p>
+      <p>
+        You can also buy from our{' '}
+        <a href={siteConfig.etsyListingUrl}>Etsy listing</a>. Etsy collects the details needed to
+        fulfil that order under Etsy&apos;s own privacy policy.
       </p>
       <h2>Your rights</h2>
       <p>

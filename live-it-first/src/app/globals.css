@@ -685,10 +685,27 @@ section {
   line-height: 1;
 }
 
-.buy-note {
-  font-size: 13px;
-  margin-top: 14px;
-  opacity: 0.75;
+.shipping-label {
+  margin-top: 22px;
+}
+
+.shipping {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.also-etsy {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.also-etsy a {
+  font-weight: 700;
 }
 
 /* Colours */
@@ -1037,14 +1054,40 @@ section {
 /* Legal and 404 */
 
 .legal,
-.not-found {
+.not-found,
+.thanks {
   padding: 72px 0 110px;
 }
 
 .legal h1,
-.not-found h1 {
+.not-found h1,
+.thanks h1 {
   font-size: clamp(56px, 8vw, 104px);
   margin: 12px 0 28px;
+}
+
+.thanks p {
+  max-width: 36em;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.thanks .fr {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+.thanks h2 {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 28px 0 10px;
+}
+
+.thanks .btn {
+  margin-top: 12px;
 }
 
 .legal-flag {
@@ -1124,6 +1167,10 @@ section {
 }
 
 @media (max-width: 860px) {
+  .feature-info {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+
   .hero {
     grid-template-columns: 1fr;
   }

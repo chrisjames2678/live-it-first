@@ -1,7 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { formats, getBuyUrl, getFormat, siteConfig } from '@/lib/config';
+import {
+  delivery,
+  formats,
+  getFormat,
+  getPaymentLink,
+  siteConfig,
+} from '@/lib/config';
 import { ColourSwatches } from '@/components/colour-swatches';
 import { useJournal, useSelectedColour } from '@/components/journal-provider';
 
@@ -66,18 +72,30 @@ export function Buy() {
           <span className="price" aria-live="polite">
             {format.price}
           </span>
-          <a
-            className="btn"
-            href={getBuyUrl(colour.id)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Buy the {colour.name} {format.name.toLowerCase()}
-            <span className="sr-only"> on Etsy, opens in a new tab</span>
+          <a className="btn" href={getPaymentLink(formatId, colour.id)}>
+            Order the {colour.name} {format.name.toLowerCase()}
+            <span className="sr-only">. Opens Stripe Checkout.</span>
           </a>
         </div>
-        <p className="buy-note">
-          Printed to order in the UK. UK delivery included. Prices to be confirmed.
+        <p className="cap field-label shipping-label">Delivery</p>
+        <ul className="shipping">
+          <li>
+            <strong>{delivery.uk.label}</strong> {delivery.uk.price}
+            <span> · {delivery.uk.window}</span>
+          </li>
+          <li>
+            <strong>{delivery.international.label}</strong> {delivery.international.price}
+            <span> · {delivery.international.window}</span>
+          </li>
+          <li>Printed to order by {siteConfig.publisher}.</li>
+        </ul>
+        <p className="also-etsy">
+          Also on{' '}
+          <a href={siteConfig.etsyListingUrl} target="_blank" rel="noopener noreferrer">
+            Etsy
+            <span className="sr-only">, opens in a new tab</span>
+          </a>
+          .
         </p>
       </div>
     </section>
