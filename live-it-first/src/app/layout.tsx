@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Anton, DM_Sans, Fraunces } from 'next/font/google';
+import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Analytics />
         <SpeedInsights />
+        <Script defer src="https://umami-lyart-ten-12.vercel.app/script.js" data-website-id="adaae0b4-6918-4a35-bab0-95417fb11ea4" strategy="afterInteractive" />
       </body>
     </html>
   );
