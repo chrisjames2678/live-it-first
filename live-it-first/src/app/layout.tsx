@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Anton, DM_Sans, Fraunces } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { siteConfig } from '@/lib/config';
 import { Navigation } from '@/components/Navigation';
@@ -94,6 +96,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navigation />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
